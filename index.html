@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joe's Pizza & Sub Shop</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-red: #c73e1d;
+        --primary-orange: #f7931e;
+        --secondary-yellow: #ffd166;
+        --accent-green: #06d6a0;
+        --dark-brown: #5d4037;
+        --light-cream: #f8f9fa;
+        --text-dark: #212529;
+        --shadow: rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      body {
+        background-color: var(--light-cream);
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--primary-red);
+        color: white;
+        padding: 1rem 5%;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 12px var(--shadow);
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo i {
+        font-size: 2.5rem;
+        color: var(--secondary-yellow);
+      }
+
+      .logo h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        text-shadow: 2px 2px 0 var(--dark-brown);
+      }
+
+      .hours {
+        text-align: right;
+      }
+
+      .hours p {
+        font-size: 0.9rem;
+        margin: 0.2rem 0;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: var(--dark-brown);
+        padding: 0.8rem 5%;
+        position: sticky;
+        top: 80px;
+        z-index: 99;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .nav-item {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-item:hover {
+        background-color: var(--primary-orange);
+        transform: translateY(-3px);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80");
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        padding: 2rem;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero h2 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 0 var(--primary-red);
+        font-weight: 800;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        background-color: rgba(0, 0, 0, 0.6);
+        padding: 1rem;
+        border-radius: 10px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary-orange);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 8px var(--shadow);
+      }
+
+      .btn:hover {
+        background-color: var(--secondary-yellow);
+        color: var(--dark-brown);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px var(--shadow);
+      }
+
+      /* Menu Section */
+      .menu-section {
+        padding: 4rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--primary-red);
+        display: inline-block;
+        padding: 0 1rem;
+        background-color: var(--light-cream);
+        position: relative;
+        z-index: 2;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background-color: var(--primary-orange);
+        z-index: 1;
+      }
+
+      .menu-categories {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .category-btn {
+        background-color: var(--dark-brown);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .category-btn.active,
+      .category-btn:hover {
+        background-color: var(--primary-orange);
+        transform: translateY(-3px);
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .menu-item {
+        background-color: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px var(--shadow);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px var(--shadow);
+      }
+
+      .menu-item-img {
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .menu-item-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .menu-item h3 {
+        font-size: 1.3rem;
+        color: var(--dark-brown);
+      }
+
+      .menu-item-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary-red);
+      }
+
+      .menu-item p {
+        color: #666;
+        margin-bottom: 1rem;
+        flex-grow: 1;
+      }
+
+      .add-to-cart {
+        background-color: var(--accent-green);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        align-self: flex-start;
+      }
+
+      .add-to-cart:hover {
+        background-color: #04b88d;
+        transform: translateY(-3px);
+      }
+
+      /* Cart Section */
+      .cart-section {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 350px;
+        max-height: 500px;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px var(--shadow);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        transform: translateY(calc(100% - 70px));
+      }
+
+      .cart-header {
+        background-color: var(--primary-red);
+        color: white;
+        padding: 1rem;
+        border-radius: 15px 15px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .cart-header h3 {
+        font-size: 1.3rem;
+      }
+
+      .cart-count {
+        background-color: var(--secondary-yellow);
+        color: var(--dark-brown);
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+      }
+
+      .cart-body {
+        padding: 1rem;
+        overflow-y: auto;
+        flex-grow: 1;
+      }
+
+      .cart-empty {
+        text-align: center;
+        padding: 2rem 0;
+        color: #888;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .cart-item-info {
+        flex-grow: 1;
+      }
+
+      .cart-item-name {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      .cart-item-price {
+        color: var(--primary-red);
+        font-weight: 700;
+      }
+
+      .cart-item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .quantity-btn {
+        background-color: var(--primary-orange);
+        color: white;
+        border: none;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .quantity-btn:hover {
+        background-color: var(--secondary-yellow);
+      }
+
+      .cart-footer {
+        padding: 1rem;
+        border-top: 1px solid #eee;
+        background-color: #f9f9f9;
+        border-radius: 0 0 15px 15px;
+      }
+
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .cart-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .cart-actions button {
+        flex-grow: 1;
+        padding: 0.7rem;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .checkout-btn {
+        background-color: var(--accent-green);
+        color: white;
+      }
+
+      .checkout-btn:hover {
+        background-color: #04b88d;
+      }
+
+      .clear-cart-btn {
+        background-color: #e0e0e0;
+        color: var(--text-dark);
+      }
+
+      .clear-cart-btn:hover {
+        background-color: #d0d0d0;
+      }
+
+      /* Order Confirmation */
+      .order-confirmation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .order-confirmation.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .confirmation-content {
+        background-color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+      }
+
+      .order-confirmation.show .confirmation-content {
+        transform: scale(1);
+      }
+
+      .confirmation-content i {
+        font-size: 4rem;
+        color: var(--accent-green);
+        margin-bottom: 1rem;
+      }
+
+      .confirmation-content h2 {
+        font-size: 2rem;
+        color: var(--primary-red);
+        margin-bottom: 1rem;
+      }
+
+      .confirmation-content p {
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark-brown);
+        color: white;
+        padding: 3rem 5%;
+        text-align: center;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-logo i {
+        font-size: 2rem;
+        color: var(--secondary-yellow);
+      }
+
+      .footer-logo h3 {
+        font-size: 1.8rem;
+      }
+
+      .footer-info {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-info div {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: var(--secondary-yellow);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .bounce {
+        animation: bounce 1s ease infinite;
+      }
+
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+          text-align: center;
+          gap: 1rem;
+        }
+
+        .hours {
+          text-align: center;
+        }
+
+        .hero h2 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+        }
+
+        .cart-section {
+          width: 90%;
+          right: 5%;
+          left: 5%;
+        }
+
+        .nav-container {
+          gap: 0.8rem;
+        }
+
+        .menu-grid {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <i class="fas fa-pizza-slice"></i>
+          <h1>Joe's Pizza & Sub Shop</h1>
+        </div>
+        <div class="hours">
+          <p>Monday - Friday: 11:00 AM - 11:00 PM</p>
+          <p>Saturday - Sunday: Closed</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="#home" class="nav-item">Home</a>
+        <a href="#pizza" class="nav-item">Pizza</a>
+        <a href="#salads" class="nav-item">Salads</a>
+        <a href="#sandwiches" class="nav-item">Sandwiches</a>
+        <a href="#subs" class="nav-item">Subs</a>
+        <a href="#dinner" class="nav-item">Dinner Plates</a>
+        <a href="#drinks" class="nav-item">Drinks</a>
+        <a href="#sides" class="nav-item">Sides</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h2>Authentic Pizza Since 1985</h2>
+        <p>Fresh ingredients, family recipes, and a whole lot of love!</p>
+        <a href="#pizza" class="btn">View Our Menu</a>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+      <div class="section-title">
+        <h2>Our Menu</h2>
+      </div>
+
+      <div class="menu-categories">
+        <button class="category-btn active" data-category="all">
+          All Items
+        </button>
+        <button class="category-btn" data-category="pizza">Pizza</button>
+        <button class="category-btn" data-category="salads">Salads</button>
+        <button class="category-btn" data-category="sandwiches">
+          Sandwiches
+        </button>
+        <button class="category-btn" data-category="subs">Subs</button>
+        <button class="category-btn" data-category="dinner">
+          Dinner Plates
+        </button>
+        <button class="category-btn" data-category="drinks">Drinks</button>
+        <button class="category-btn" data-category="sides">Sides</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- Menu items will be generated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Cart Section -->
+    <div class="cart-section" id="cart">
+      <div class="cart-header" id="cart-header">
+        <h3>Your Order</h3>
+        <div class="cart-count" id="cart-count">0</div>
+      </div>
+      <div class="cart-body" id="cart-body">
+        <div class="cart-empty">
+          <p>Your cart is empty</p>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display: none">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <div class="cart-actions">
+          <button class="clear-cart-btn" id="clear-cart">Clear</button>
+          <button class="checkout-btn" id="checkout">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Confirmation -->
+    <div class="order-confirmation" id="order-confirmation">
+      <div class="confirmation-content">
+        <i class="fas fa-check-circle"></i>
+        <h2>Order Confirmed!</h2>
+        <p>Thank you for your order. We'll have it ready for pickup soon!</p>
+        <button class="btn" id="close-confirmation">Close</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">
+          <i class="fas fa-pizza-slice"></i>
+          <h3>Joe's Pizza & Sub Shop</h3>
+        </div>
+        <div class="footer-info">
+          <div>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Main Street, Anytown, USA</span>
+          </div>
+          <div>
+            <i class="fas fa-phone"></i>
+            <span>(555) 123-4567</span>
+          </div>
+          <div>
+            <i class="fas fa-envelope"></i>
+            <span>info@joespizza.com</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-yelp"></i></a>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Joe's Pizza & Sub Shop. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Menu data
+      const menuItems = [
+        // Pizza
+        {
+          id: 1,
+          name: "Margherita Pizza",
+          price: 12.99,
+          category: "pizza",
+          description: "Classic tomato sauce, fresh mozzarella, and basil",
+        },
+        {
+          id: 2,
+          name: "Pepperoni Pizza",
+          price: 14.99,
+          category: "pizza",
+          description: "Tomato sauce, mozzarella, and pepperoni",
+        },
+        {
+          id: 3,
+          name: "Veggie Deluxe",
+          price: 15.99,
+          category: "pizza",
+          description:
+            "Tomato sauce, mozzarella, bell peppers, onions, mushrooms, olives",
+        },
+        {
+          id: 4,
+          name: "BBQ Chicken",
+          price: 16.99,
+          category: "pizza",
+          description: "BBQ sauce, chicken, red onions, cilantro, mozzarella",
+        },
+        {
+          id: 5,
+          name: "Meat Lovers",
+          price: 17.99,
+          category: "pizza",
+          description:
+            "Tomato sauce, mozzarella, pepperoni, sausage, ham, bacon",
+        },
+        {
+          id: 6,
+          name: "Hawaiian",
+          price: 15.99,
+          category: "pizza",
+          description: "Tomato sauce, mozzarella, ham, pineapple",
+        },
+        {
+          id: 7,
+          name: "White Pizza",
+          price: 14.99,
+          category: "pizza",
+          description: "Olive oil, garlic, mozzarella, ricotta, parmesan",
+        },
+        {
+          id: 8,
+          name: "Buffalo Chicken",
+          price: 16.99,
+          category: "pizza",
+          description: "Buffalo sauce, chicken, blue cheese, mozzarella",
+        },
+        {
+          id: 9,
+          name: "Mushroom Truffle",
+          price: 17.99,
+          category: "pizza",
+          description: "Truffle sauce, mozzarella, mushrooms, arugula",
+        },
+        {
+          id: 10,
+          name: "Pesto Chicken",
+          price: 16.99,
+          category: "pizza",
+          description: "Pesto sauce, chicken, sun-dried tomatoes, mozzarella",
+        },
+        {
+          id: 11,
+          name: "Four Cheese",
+          price: 15.99,
+          category: "pizza",
+          description:
+            "Tomato sauce, mozzarella, parmesan, gorgonzola, ricotta",
+        },
+        {
+          id: 12,
+          name: "Joe's Special",
+          price: 18.99,
+          category: "pizza",
+          description:
+            "Tomato sauce, mozzarella, sausage, peppers, onions, mushrooms",
+        },
+
+        // Salads
+        {
+          id: 13,
+          name: "Caesar Salad",
+          price: 9.99,
+          category: "salads",
+          description: "Romaine lettuce, croutons, parmesan, Caesar dressing",
+        },
+        {
+          id: 14,
+          name: "Greek Salad",
+          price: 10.99,
+          category: "salads",
+          description:
+            "Lettuce, tomatoes, cucumbers, olives, feta, Greek dressing",
+        },
+        {
+          id: 15,
+          name: "Garden Salad",
+          price: 8.99,
+          category: "salads",
+          description:
+            "Mixed greens, tomatoes, cucumbers, carrots, Italian dressing",
+        },
+        {
+          id: 16,
+          name: "Antipasto Salad",
+          price: 11.99,
+          category: "salads",
+          description:
+            "Lettuce, salami, ham, provolone, tomatoes, olives, Italian dressing",
+        },
+        {
+          id: 17,
+          name: "Chicken Caesar",
+          price: 12.99,
+          category: "salads",
+          description:
+            "Romaine lettuce, grilled chicken, croutons, parmesan, Caesar dressing",
+        },
+
+        // Sandwiches
+        {
+          id: 18,
+          name: "Meatball Sub",
+          price: 10.99,
+          category: "sandwiches",
+          description: "Meatballs, marinara sauce, mozzarella, sub roll",
+        },
+        {
+          id: 19,
+          name: "Italian Beef",
+          price: 11.99,
+          category: "sandwiches",
+          description:
+            "Thinly sliced roast beef, giardiniera, au jus, Italian roll",
+        },
+        {
+          id: 20,
+          name: "Chicken Parmesan",
+          price: 12.99,
+          category: "sandwiches",
+          description: "Breaded chicken, marinara, mozzarella, sub roll",
+        },
+        {
+          id: 21,
+          name: "Sausage & Peppers",
+          price: 10.99,
+          category: "sandwiches",
+          description: "Italian sausage, peppers, onions, sub roll",
+        },
+        {
+          id: 22,
+          name: "Grilled Cheese",
+          price: 7.99,
+          category: "sandwiches",
+          description: "American, cheddar, and provolone on Texas toast",
+        },
+
+        // Subs
+        {
+          id: 23,
+          name: "Italian Sub",
+          price: 9.99,
+          category: "subs",
+          description:
+            "Salami, ham, provolone, lettuce, tomato, onion, oil & vinegar",
+        },
+        {
+          id: 24,
+          name: "Turkey Sub",
+          price: 8.99,
+          category: "subs",
+          description: "Turkey breast, lettuce, tomato, onion, mayo",
+        },
+        {
+          id: 25,
+          name: "Tuna Sub",
+          price: 8.99,
+          category: "subs",
+          description: "Tuna salad, lettuce, tomato",
+        },
+        {
+          id: 26,
+          name: "Veggie Sub",
+          price: 8.99,
+          category: "subs",
+          description: "Lettuce, tomato, cucumber, onion, peppers, provolone",
+        },
+        {
+          id: 27,
+          name: "Philly Cheesesteak",
+          price: 11.99,
+          category: "subs",
+          description: "Thinly sliced steak, onions, peppers, provolone",
+        },
+
+        // Dinner Plates
+        {
+          id: 28,
+          name: "Spaghetti & Meatballs",
+          price: 13.99,
+          category: "dinner",
+          description: "Spaghetti with meatballs in marinara sauce",
+        },
+        {
+          id: 29,
+          name: "Chicken Parmesan",
+          price: 15.99,
+          category: "dinner",
+          description: "Breaded chicken breast with marinara and mozzarella",
+        },
+        {
+          id: 30,
+          name: "Eggplant Parmesan",
+          price: 14.99,
+          category: "dinner",
+          description: "Breaded eggplant with marinara and mozzarella",
+        },
+        {
+          id: 31,
+          name: "Baked Ziti",
+          price: 13.99,
+          category: "dinner",
+          description: "Ziti pasta with marinara and mozzarella",
+        },
+        {
+          id: 32,
+          name: "Fettuccine Alfredo",
+          price: 14.99,
+          category: "dinner",
+          description: "Fettuccine pasta in creamy Alfredo sauce",
+        },
+
+        // Drinks
+        {
+          id: 33,
+          name: "Soda",
+          price: 2.49,
+          category: "drinks",
+          description: "Coke, Diet Coke, Sprite, Root Beer",
+        },
+        {
+          id: 34,
+          name: "Iced Tea",
+          price: 2.49,
+          category: "drinks",
+          description: "Freshly brewed iced tea",
+        },
+        {
+          id: 35,
+          name: "Lemonade",
+          price: 2.99,
+          category: "drinks",
+          description: "Freshly squeezed lemonade",
+        },
+        {
+          id: 36,
+          name: "Bottled Water",
+          price: 1.99,
+          category: "drinks",
+          description: "Spring water",
+        },
+
+        // Sides
+        {
+          id: 37,
+          name: "Garlic Bread",
+          price: 4.99,
+          category: "sides",
+          description: "Toasted bread with garlic butter",
+        },
+        {
+          id: 38,
+          name: "Cheese Bread",
+          price: 5.99,
+          category: "sides",
+          description: "Toasted bread with garlic butter and mozzarella",
+        },
+        {
+          id: 39,
+          name: "Mozzarella Sticks",
+          price: 6.99,
+          category: "sides",
+          description: "Breaded mozzarella with marinara sauce",
+        },
+        {
+          id: 40,
+          name: "French Fries",
+          price: 3.99,
+          category: "sides",
+          description: "Crispy golden fries",
+        },
+        {
+          id: 41,
+          name: "Onion Rings",
+          price: 4.99,
+          category: "sides",
+          description: "Battered and fried onion rings",
+        },
+        {
+          id: 42,
+          name: "Chicken Wings",
+          price: 8.99,
+          category: "sides",
+          description: "6 wings with your choice of sauce",
+        },
+      ];
+
+      // Cart functionality
+      let cart = JSON.parse(localStorage.getItem("joesPizzaCart")) || [];
+      const cartSection = document.getElementById("cart");
+      const cartHeader = document.getElementById("cart-header");
+      const cartBody = document.getElementById("cart-body");
+      const cartFooter = document.getElementById("cart-footer");
+      const cartCount = document.getElementById("cart-count");
+      const cartTotal = document.getElementById("cart-total");
+      const menuGrid = document.getElementById("menu-grid");
+      const categoryButtons = document.querySelectorAll(".category-btn");
+      const checkoutBtn = document.getElementById("checkout");
+      const clearCartBtn = document.getElementById("clear-cart");
+      const orderConfirmation = document.getElementById("order-confirmation");
+      const closeConfirmationBtn =
+        document.getElementById("close-confirmation");
+
+      // Initialize the page
+      function init() {
+        renderMenuItems("all");
+        updateCart();
+        setupEventListeners();
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Cart toggle
+        cartHeader.addEventListener("click", () => {
+          cartSection.classList.toggle("open");
+        });
+
+        // Category buttons
+        categoryButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            categoryButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+            renderMenuItems(button.dataset.category);
+          });
+        });
+
+        // Checkout button
+        checkoutBtn.addEventListener("click", () => {
+          if (cart.length > 0) {
+            showOrderConfirmation();
+          }
+        });
+
+        // Clear cart button
+        clearCartBtn.addEventListener("click", () => {
+          cart = [];
+          updateCart();
+          saveCart();
+        });
+
+        // Close confirmation
+        closeConfirmationBtn.addEventListener("click", () => {
+          orderConfirmation.classList.remove("show");
+        });
+      }
+
+      // Render menu items
+      function renderMenuItems(category) {
+        menuGrid.innerHTML = "";
+
+        const filteredItems =
+          category === "all"
+            ? menuItems
+            : menuItems.filter((item) => item.category === category);
+
+        filteredItems.forEach((item) => {
+          const menuItemElement = document.createElement("div");
+          menuItemElement.className = "menu-item";
+          menuItemElement.innerHTML = `
+                    <div class="menu-item-img" style="background-image: url('https://source.unsplash.com/random/300x180/?${
+                      item.category
+                    },${item.name}')"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>${item.name}</h3>
+                            <span class="menu-item-price">$${item.price.toFixed(
+                              2
+                            )}</span>
+                        </div>
+                        <p>${item.description}</p>
+                        <button class="add-to-cart" data-id="${
+                          item.id
+                        }">Add to Cart</button>
+                    </div>
+                `;
+          menuGrid.appendChild(menuItemElement);
+
+          // Add event listener to add to cart button
+          const addToCartBtn = menuItemElement.querySelector(".add-to-cart");
+          addToCartBtn.addEventListener("click", () => {
+            addToCart(item.id);
+          });
+        });
+      }
+
+      // Add item to cart
+      function addToCart(itemId) {
+        const item = menuItems.find((i) => i.id === itemId);
+        const existingItem = cart.find((i) => i.id === itemId);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ ...item, quantity: 1 });
+        }
+
+        updateCart();
+        saveCart();
+
+        // Animation feedback
+        const cartIcon = document.querySelector(".fa-pizza-slice");
+        cartIcon.classList.add("bounce");
+        setTimeout(() => cartIcon.classList.remove("bounce"), 1000);
+      }
+
+      // Update cart display
+      function updateCart() {
+        if (cart.length === 0) {
+          cartBody.innerHTML =
+            '<div class="cart-empty"><p>Your cart is empty</p></div>';
+          cartFooter.style.display = "none";
+          cartCount.textContent = "0";
+          return;
+        }
+
+        cartFooter.style.display = "block";
+
+        let totalItems = 0;
+        let totalPrice = 0;
+
+        cartBody.innerHTML = "";
+
+        cart.forEach((item) => {
+          totalItems += item.quantity;
+          totalPrice += item.price * item.quantity;
+
+          const cartItemElement = document.createElement("div");
+          cartItemElement.className = "cart-item";
+          cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(
+                          2
+                        )}</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn decrease" data-id="${
+                          item.id
+                        }">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn increase" data-id="${
+                          item.id
+                        }">+</button>
+                    </div>
+                `;
+          cartBody.appendChild(cartItemElement);
+
+          // Add event listeners to quantity buttons
+          const decreaseBtn = cartItemElement.querySelector(".decrease");
+          const increaseBtn = cartItemElement.querySelector(".increase");
+
+          decreaseBtn.addEventListener("click", () => {
+            updateQuantity(item.id, -1);
+          });
+
+          increaseBtn.addEventListener("click", () => {
+            updateQuantity(item.id, 1);
+          });
+        });
+
+        cartCount.textContent = totalItems;
+        cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+      }
+
+      // Update item quantity
+      function updateQuantity(itemId, change) {
+        const item = cart.find((i) => i.id === itemId);
+
+        if (item) {
+          item.quantity += change;
+
+          if (item.quantity <= 0) {
+            cart = cart.filter((i) => i.id !== itemId);
+          }
+
+          updateCart();
+          saveCart();
+        }
+      }
+
+      // Save cart to localStorage
+      function saveCart() {
+        localStorage.setItem("joesPizzaCart", JSON.stringify(cart));
+      }
+
+      // Show order confirmation
+      function showOrderConfirmation() {
+        orderConfirmation.classList.add("show");
+
+        // Reset cart after a delay
+        setTimeout(() => {
+          cart = [];
+          updateCart();
+          saveCart();
+        }, 2000);
+      }
+
+      // Initialize the page when DOM is loaded
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
